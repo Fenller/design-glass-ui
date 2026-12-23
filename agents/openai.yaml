@@ -1,0 +1,13 @@
+interface:
+  display_name: 浅色玻璃 UI 设计 2.0
+  short_description: 按真实任务设计网页和应用，优化信息层级、玻璃动效与多尺寸体验
+  default_prompt: 用 $design-glass-ui 重构当前界面，优先突出用户最需要的信息，保留功能，并检查不同屏幕与交互状态。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

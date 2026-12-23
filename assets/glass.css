@@ -1,0 +1,148 @@
+/* Optional control surface. Put sticky/fixed positioning on a wrapper.
+   Supply real links or buttons as direct .dg-item children. */
+.dg-bar {
+  --dg-radius: 28px;
+  --dg-inset: 5px;
+  --dg-stroke: 1px;
+  --dg-solid: #f6f8fb;
+  --dg-wash: rgb(247 250 255 / 68%);
+  --dg-busy: rgb(247 250 255 / 86%);
+  --dg-edge: rgb(37 61 91 / 16%);
+  --dg-glint: rgb(255 255 255 / 88%);
+  --dg-text: #304259;
+  --dg-accent: #124eae;
+  --dg-chip: rgb(255 255 255 / 92%);
+  --dg-key: #1054b8;
+  --dg-depth: 0 4px 14px rgb(24 43 73 / 9%);
+  --dg-inner: max(0px, calc(var(--dg-radius) - var(--dg-inset) - var(--dg-stroke)));
+  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  align-items: stretch;
+  max-inline-size: 100%;
+  gap: 2px;
+  padding: var(--dg-inset);
+  background-color: var(--dg-solid);
+  color: var(--dg-text);
+  border: var(--dg-stroke) solid var(--dg-edge);
+  border-radius: var(--dg-radius);
+  box-shadow: inset 0 1px 0 var(--dg-glint), var(--dg-depth);
+}
+.dg-bar[data-dg-theme="dark"] {
+  --dg-solid: #172231;
+  --dg-wash: rgb(17 28 44 / 77%);
+  --dg-busy: rgb(17 28 44 / 92%);
+  --dg-edge: rgb(255 255 255 / 23%);
+  --dg-glint: rgb(255 255 255 / 21%);
+  --dg-text: #e5edff;
+  --dg-chip: #334964;
+  --dg-accent: #f7fbff;
+  --dg-key: #b5dcff;
+}
+.dg-bar[data-dg-over] {
+  --dg-depth: 0 8px 24px rgb(17 37 69 / 16%), 0 1px 4px rgb(17 37 69 / 8%);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .dg-bar {
+    background-color: var(--dg-wash);
+    -webkit-backdrop-filter: saturate(140%) blur(16px);
+    backdrop-filter: saturate(140%) blur(16px);
+  }
+  .dg-bar[data-dg-over] { background-color: var(--dg-busy); }
+}
+.dg-bar > .dg-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  gap: .375rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  overflow-wrap: anywhere;
+  padding: .5rem .875rem;
+  box-sizing: border-box;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: var(--dg-inner);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.dg-bar > .dg-item[hidden] { display: none; }
+.dg-bar > .dg-item:disabled { opacity: .6; cursor: default; }
+.dg-bar > .dg-item:focus-visible { outline: 2px solid var(--dg-key); outline-offset: 1px; }
+.dg-bar > .dg-item:is([aria-current]:not([aria-current="false"]),[aria-selected="true"],[aria-pressed="true"]) {
+  color: var(--dg-accent);
+  font-weight: 700;
+  background-color: var(--dg-chip);
+  box-shadow: 0 1px 4px rgb(22 42 78 / 13%);
+}
+/* The selected control itself remains usable without JavaScript. */
+.dg-bar[data-dg-ready] > .dg-item:is([aria-current]:not([aria-current="false"]),[aria-selected="true"],[aria-pressed="true"]) {
+  background-color: transparent;
+  box-shadow: none;
+}
+.dg-bar[data-dg-ready]::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dg-w);
+  height: var(--dg-h);
+  transform: translate(var(--dg-x), var(--dg-y));
+  border-radius: var(--dg-inner);
+  background: var(--dg-chip);
+  box-shadow: 0 1px 4px rgb(22 42 78 / 13%), inset 0 1px 0 var(--dg-glint);
+}
+@media (hover: hover) {
+  .dg-bar > .dg-item:enabled:hover, .dg-bar > a.dg-item:hover { color: var(--dg-accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dg-bar { transition: background-color 180ms ease, box-shadow 180ms ease; }
+  .dg-bar > .dg-item { transition: transform 120ms ease-out; }
+  .dg-bar > .dg-item:not(:disabled):active { transform: scale(.975); }
+  .dg-bar[data-dg-shift]::before {
+    transition: transform 210ms cubic-bezier(.22,.78,.18,1), width 180ms ease-out, height 180ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .dg-bar[data-dg-lit]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(110px 16px at var(--dg-light) 0%, var(--dg-glint), transparent);
+  }
+}
+.dg-bar[data-solid="true"], [data-solid="true"] .dg-bar {
+  background-color: var(--dg-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.dg-bar[data-solid="true"]::after, [data-solid="true"] .dg-bar::after { content: none; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .dg-bar, .dg-bar[data-dg-over] {
+    background-color: var(--dg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .dg-bar[data-dg-lit]::after { content: none; }
+  .dg-bar > .dg-item:is([aria-current]:not([aria-current="false"]),[aria-selected="true"],[aria-pressed="true"]) {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+}
+@media (forced-colors: active) {
+  .dg-bar { border-color: ButtonText; }
+  .dg-bar > .dg-item:focus-visible { outline-color: Highlight; }
+}
